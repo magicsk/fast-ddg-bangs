@@ -1,6 +1,9 @@
 const lookup = {}
 const patterns = [
   '*://duckduckgo.com/*',
+  '*://*.ecosia.org/search*',
+  '*://*.startpage.com/do/dsearch*',
+  '*://*.startpage.com/sp/search*',
   '*://*.google.com/search*',
   '*://*.google.ad/search*',
   '*://*.google.ae/search*',
@@ -203,7 +206,12 @@ fetch('https://duckduckgo.com/bang.js')
 function redirect(requestDetails) {
   const url = new URL(requestDetails.url)
   const params = new URLSearchParams(url.search)
-  const query = params.get('q')
+  const formData =
+    requestDetails.requestBody && requestDetails.requestBody.formData
+  const query =
+    params.get('q') ||
+    params.get('query') ||
+    (formData && formData.query && formData.query[0])
   if (query === null) return { cancel: false }
   const queryArray = query.split(' ')
   let foundMatchingBang = false
@@ -227,8 +235,16 @@ function redirect(requestDetails) {
     .join(' ')
 
   if (foundMatchingBang) {
+    const redirectUrl = newSearchURL.replace(
+      '{{{s}}}',
+      encodeURIComponent(string)
+    )
+    if (requestDetails.method === 'POST') {
+      chrome.tabs.update(requestDetails.tabId, { url: redirectUrl })
+      return { cancel: true }
+    }
     return {
-      redirectUrl: newSearchURL.replace('{{{s}}}', encodeURIComponent(string)),
+      redirectUrl,
     }
   } else {
     return {
@@ -256,7 +272,7 @@ browser.webRequest.onBeforeRequest.addListener(
     urls: patterns,
     types: ['main_frame'],
   },
-  ['blocking']
+  ['blocking', 'requestBody']
 )
 
 // eslint-disable-next-line no-undef
