@@ -1,8 +1,8 @@
 {
-  "manifest_version": 2,
+  "manifest_version": 3,
   "name": "DuckDuckGo !bangs but Faster",
-  "version": "0.2.4",
-  "description": "Processes DuckDuckGo !bangs client-side on Google, Ecosia, and Startpage.",
+  "version": "0.3.0",
+  "description": "Processes DuckDuckGo !bangs client-side on Google, Ecosia, Startpage, and your own search engines.",
   "icons": {
     "16": "icons/icon-16.png",
     "24": "icons/icon-24.png",
@@ -10,8 +10,13 @@
     "128": "icons/icon-128.png"
   },
   "permissions": [
-    "webRequest",
-    "webRequestBlocking",
+    "declarativeNetRequestWithHostAccess",
+    "scripting",
+    "storage",
+    "webRequest"
+  ],
+  "optional_host_permissions": ["*://*/*"],
+  "host_permissions": [
     "*://*.google.com/search*",
     "*://*.google.ad/search*",
     "*://*.google.ae/search*",
@@ -202,18 +207,13 @@
     "*://duckduckgo.com/*",
     "*://*.ecosia.org/search*",
     "*://*.startpage.com/do/dsearch*",
-    "*://*.startpage.com/sp/search*",
-    "https://duckduckgo.com/bang.js"
+    "*://*.startpage.com/sp/search*"
   ],
   "background": {
-    "scripts": ["browser-polyfill.min.js", "background.js"]
+    "service_worker": "background.js"
   },
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "duckduckgo-bangs-but-faster-and-for-google@magic-sk.local",
-      "data_collection_permissions": {
-        "required": ["none"]
-      }
-    }
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
   }
 }

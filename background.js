@@ -1,285 +1,206 @@
-const lookup = {}
-const patterns = [
-  '*://duckduckgo.com/*',
-  '*://*.ecosia.org/search*',
-  '*://*.startpage.com/do/dsearch*',
-  '*://*.startpage.com/sp/search*',
-  '*://*.google.com/search*',
-  '*://*.google.ad/search*',
-  '*://*.google.ae/search*',
-  '*://*.google.com.af/search*',
-  '*://*.google.com.ag/search*',
-  '*://*.google.al/search*',
-  '*://*.google.am/search*',
-  '*://*.google.co.ao/search*',
-  '*://*.google.com.ar/search*',
-  '*://*.google.as/search*',
-  '*://*.google.at/search*',
-  '*://*.google.com.au/search*',
-  '*://*.google.az/search*',
-  '*://*.google.ba/search*',
-  '*://*.google.com.bd/search*',
-  '*://*.google.be/search*',
-  '*://*.google.bf/search*',
-  '*://*.google.bg/search*',
-  '*://*.google.com.bh/search*',
-  '*://*.google.bi/search*',
-  '*://*.google.bj/search*',
-  '*://*.google.com.bn/search*',
-  '*://*.google.com.bo/search*',
-  '*://*.google.com.br/search*',
-  '*://*.google.bs/search*',
-  '*://*.google.bt/search*',
-  '*://*.google.co.bw/search*',
-  '*://*.google.by/search*',
-  '*://*.google.com.bz/search*',
-  '*://*.google.ca/search*',
-  '*://*.google.cd/search*',
-  '*://*.google.cf/search*',
-  '*://*.google.cg/search*',
-  '*://*.google.ch/search*',
-  '*://*.google.ci/search*',
-  '*://*.google.co.ck/search*',
-  '*://*.google.cl/search*',
-  '*://*.google.cm/search*',
-  '*://*.google.cn/search*',
-  '*://*.google.com.co/search*',
-  '*://*.google.co.cr/search*',
-  '*://*.google.com.cu/search*',
-  '*://*.google.cv/search*',
-  '*://*.google.com.cy/search*',
-  '*://*.google.cz/search*',
-  '*://*.google.de/search*',
-  '*://*.google.dj/search*',
-  '*://*.google.dk/search*',
-  '*://*.google.dm/search*',
-  '*://*.google.com.do/search*',
-  '*://*.google.dz/search*',
-  '*://*.google.com.ec/search*',
-  '*://*.google.ee/search*',
-  '*://*.google.com.eg/search*',
-  '*://*.google.es/search*',
-  '*://*.google.com.et/search*',
-  '*://*.google.fi/search*',
-  '*://*.google.com.fj/search*',
-  '*://*.google.fm/search*',
-  '*://*.google.fr/search*',
-  '*://*.google.ga/search*',
-  '*://*.google.ge/search*',
-  '*://*.google.gg/search*',
-  '*://*.google.com.gh/search*',
-  '*://*.google.com.gi/search*',
-  '*://*.google.gl/search*',
-  '*://*.google.gm/search*',
-  '*://*.google.gr/search*',
-  '*://*.google.com.gt/search*',
-  '*://*.google.gy/search*',
-  '*://*.google.com.hk/search*',
-  '*://*.google.hn/search*',
-  '*://*.google.hr/search*',
-  '*://*.google.ht/search*',
-  '*://*.google.hu/search*',
-  '*://*.google.co.id/search*',
-  '*://*.google.ie/search*',
-  '*://*.google.co.il/search*',
-  '*://*.google.im/search*',
-  '*://*.google.co.in/search*',
-  '*://*.google.iq/search*',
-  '*://*.google.is/search*',
-  '*://*.google.it/search*',
-  '*://*.google.je/search*',
-  '*://*.google.com.jm/search*',
-  '*://*.google.jo/search*',
-  '*://*.google.co.jp/search*',
-  '*://*.google.co.ke/search*',
-  '*://*.google.com.kh/search*',
-  '*://*.google.ki/search*',
-  '*://*.google.kg/search*',
-  '*://*.google.co.kr/search*',
-  '*://*.google.com.kw/search*',
-  '*://*.google.kz/search*',
-  '*://*.google.la/search*',
-  '*://*.google.com.lb/search*',
-  '*://*.google.li/search*',
-  '*://*.google.lk/search*',
-  '*://*.google.co.ls/search*',
-  '*://*.google.lt/search*',
-  '*://*.google.lu/search*',
-  '*://*.google.lv/search*',
-  '*://*.google.com.ly/search*',
-  '*://*.google.co.ma/search*',
-  '*://*.google.md/search*',
-  '*://*.google.me/search*',
-  '*://*.google.mg/search*',
-  '*://*.google.mk/search*',
-  '*://*.google.ml/search*',
-  '*://*.google.com.mm/search*',
-  '*://*.google.mn/search*',
-  '*://*.google.com.mt/search*',
-  '*://*.google.mu/search*',
-  '*://*.google.mv/search*',
-  '*://*.google.mw/search*',
-  '*://*.google.com.mx/search*',
-  '*://*.google.com.my/search*',
-  '*://*.google.co.mz/search*',
-  '*://*.google.com.na/search*',
-  '*://*.google.com.ng/search*',
-  '*://*.google.com.ni/search*',
-  '*://*.google.ne/search*',
-  '*://*.google.nl/search*',
-  '*://*.google.no/search*',
-  '*://*.google.com.np/search*',
-  '*://*.google.nr/search*',
-  '*://*.google.nu/search*',
-  '*://*.google.co.nz/search*',
-  '*://*.google.com.om/search*',
-  '*://*.google.com.pa/search*',
-  '*://*.google.com.pe/search*',
-  '*://*.google.com.pg/search*',
-  '*://*.google.com.ph/search*',
-  '*://*.google.com.pk/search*',
-  '*://*.google.pl/search*',
-  '*://*.google.pn/search*',
-  '*://*.google.com.pr/search*',
-  '*://*.google.ps/search*',
-  '*://*.google.pt/search*',
-  '*://*.google.com.py/search*',
-  '*://*.google.com.qa/search*',
-  '*://*.google.ro/search*',
-  '*://*.google.ru/search*',
-  '*://*.google.rw/search*',
-  '*://*.google.com.sa/search*',
-  '*://*.google.com.sb/search*',
-  '*://*.google.sc/search*',
-  '*://*.google.se/search*',
-  '*://*.google.com.sg/search*',
-  '*://*.google.sh/search*',
-  '*://*.google.si/search*',
-  '*://*.google.sk/search*',
-  '*://*.google.com.sl/search*',
-  '*://*.google.sn/search*',
-  '*://*.google.so/search*',
-  '*://*.google.sm/search*',
-  '*://*.google.sr/search*',
-  '*://*.google.st/search*',
-  '*://*.google.com.sv/search*',
-  '*://*.google.td/search*',
-  '*://*.google.tg/search*',
-  '*://*.google.co.th/search*',
-  '*://*.google.com.tj/search*',
-  '*://*.google.tl/search*',
-  '*://*.google.tm/search*',
-  '*://*.google.tn/search*',
-  '*://*.google.to/search*',
-  '*://*.google.com.tr/search*',
-  '*://*.google.tt/search*',
-  '*://*.google.com.tw/search*',
-  '*://*.google.co.tz/search*',
-  '*://*.google.com.ua/search*',
-  '*://*.google.co.ug/search*',
-  '*://*.google.co.uk/search*',
-  '*://*.google.com.uy/search*',
-  '*://*.google.co.uz/search*',
-  '*://*.google.com.vc/search*',
-  '*://*.google.co.ve/search*',
-  '*://*.google.co.vi/search*',
-  '*://*.google.com.vn/search*',
-  '*://*.google.vu/search*',
-  '*://*.google.ws/search*',
-  '*://*.google.rs/search*',
-  '*://*.google.co.za/search*',
-  '*://*.google.co.zm/search*',
-  '*://*.google.co.zw/search*',
-  '*://*.google.cat/search*',
-]
+// Both namespaces return promises: `browser` in Firefox, `chrome` in Chromium.
+const api = globalThis.browser ?? chrome
+const WEEK = 7 * 24 * 60 * 60 * 1000
+// Only granted hosts send events, so this doesn't need to list Google's domains.
+const BUILT_IN =
+  /^https?:\/\/([\w-]+\.)*(duckduckgo\.com\/|google\.[a-z.]+\/search|ecosia\.org\/search|startpage\.com\/(do\/d|sp\/)search)/
+// Only Firefox lets an extension hold a request while it looks up the bang.
+const canBlock = api.runtime
+  .getManifest()
+  .permissions.includes('webRequestBlocking')
 
-// eslint-disable-next-line no-undef
-fetch('https://duckduckgo.com/bang.js')
-  .then((data) => data.json())
-  .then((json) => {
-    json.forEach((entry) => {
-      lookup[entry.t] = entry.u
-    })
+// Kept while this script stays loaded: always in Firefox, briefly in Chromium.
+let bangs
+
+async function getBangs() {
+  bangs ??= (await api.storage.local.get('bangs')).bangs
+  // Nothing saved yet. Download it for the next search, but don't hold this one.
+  if (!bangs) updateBangs()
+  return bangs ?? {}
+}
+
+async function updateBangs() {
+  const response = await fetch('https://duckduckgo.com/bang.js', {
+    cache: 'no-cache',
   })
-  .catch((e) => console.error(e))
+  if (!response.ok) throw new Error(`bang.js: HTTP ${response.status}`)
+  const list = await response.json()
+  const targets = {}
+  for (const { t, u } of list) {
+    targets[`!${t}`] = u.startsWith('/') ? `https://duckduckgo.com${u}` : u
+  }
+  // The date comes last, so that a failed update is repeated at the next start.
+  await api.storage.local.set({ bangs: targets, updatedAt: 0 })
+  bangs = targets
+  if (!canBlock) await updateRules(list, targets)
+  await api.storage.local.set({ updatedAt: Date.now() })
+}
 
-function redirect(requestDetails) {
-  const url = new URL(requestDetails.url)
-  const params = new URLSearchParams(url.search)
-  const formData =
-    requestDetails.requestBody && requestDetails.requestBody.formData
-  const query =
-    params.get('q') ||
-    params.get('query') ||
-    (formData && formData.query && formData.query[0])
-  if (query === null) return { cancel: false }
-  const queryArray = query.split(' ')
-  let foundMatchingBang = false
-  let newSearchURL = ''
-  const string = queryArray
-    .filter((word, index) => {
-      if (
-        word[0] === '!' &&
-        lookup[word.slice(1)] !== undefined &&
-        !foundMatchingBang
-      ) {
-        newSearchURL = lookup[word.slice(1)]
-        foundMatchingBang = true
-        return false
-      }
-      if (word === '') {
-        return false
-      }
-      return true
-    })
-    .join(' ')
+async function updateOldBangs() {
+  const { updatedAt = 0 } = await api.storage.local.get('updatedAt')
+  if (Date.now() - updatedAt > WEEK) await updateBangs()
+}
 
-  if (foundMatchingBang) {
-    const redirectUrl = newSearchURL.replace(
-      '{{{s}}}',
-      encodeURIComponent(string)
+// In Chromium the listener below can only start a second navigation. A redirect
+// rule changes the first one, without waiting for this worker. The 1,000 rules
+// Chromium allows cover 95% of all bang uses and, for single words, another 4%. They
+// work on every granted site with an address like "/search?q=" or "/?q=". The
+// listener handles whatever no rule matches.
+async function updateRules(list, targets) {
+  const search = '^https?://[^/]+/(?:search)?\\?(?:.*&)?q='
+  const space = '(?:\\+|%20)'
+  // Matches to the end, because the rest of the address would be kept.
+  const rest = '(?:[&#].*)?$'
+  const rules = list
+    .map(({ t, r }) => ({ bang: t, uses: r, target: targets[`!${t}`] }))
+    .filter(({ bang }) => /^[\w-]+$/.test(bang))
+    .filter(({ target }) =>
+      /^https?:\/\/[^/?#{\\]+[/?#][^\\]*\{\{\{s\}\}\}[^\\]*$/.test(target)
     )
-    if (requestDetails.method === 'POST') {
-      chrome.tabs.update(requestDetails.tabId, { url: redirectUrl })
-      return { cancel: true }
+    .sort((a, b) => b.uses - a.uses)
+    .slice(0, 1000)
+    .map(({ bang, target }, index) => {
+      // The first bang wins, as in findTarget, so no "!" before this one.
+      let before = '((?:[^&#!%]|%[^2]|%2[^1])+)'
+      let after = '([^&#]+)'
+      if (!/^[^?#{]*\?[^#{]*\{\{\{s\}\}\}[^#]*$/.test(target)) {
+        // Outside a query string, take only characters that are never encoded. The
+        // listener encodes the others. "+" is a space there only on Google Maps.
+        const isMaps = target.includes('/maps/place/{{{s}}}')
+        before = after = isMaps ? '([\\w.~+-]+)' : '([\\w.~-]+)'
+      }
+      const name = `(?:!|%21)${bang}`
+      return {
+        id: index + 1,
+        condition: {
+          regexFilter: `${search}(?:${before}${space}${name}|${name}${space}${after})${rest}`,
+          isUrlFilterCaseSensitive: true,
+          resourceTypes: ['main_frame'],
+        },
+        action: {
+          type: 'redirect',
+          redirect: {
+            regexSubstitution: target.replaceAll('{{{s}}}', '\\1\\2'),
+          },
+        },
+      }
+    })
+  // Chromium refuses every rule if one pattern is too big, as with a long name.
+  const checks = await Promise.all(
+    rules.map(({ condition }) =>
+      api.declarativeNetRequest.isRegexSupported({
+        regex: condition.regexFilter,
+        requireCapturing: true,
+      })
+    )
+  )
+  await api.declarativeNetRequest.updateDynamicRules({
+    // Every number a rule can have, so two updates at once don't clash.
+    removeRuleIds: Array.from({ length: 1000 }, (_, index) => index + 1),
+    addRules: rules.filter((_, index) => checks[index].isSupported),
+  })
+}
+
+async function getQuery({ method, requestBody, url }) {
+  const { origin, pathname, searchParams } = new URL(url)
+  const read = (name) =>
+    method === 'POST'
+      ? requestBody?.formData?.[name]?.[0]
+      : searchParams.get(name)
+  const query = BUILT_IN.test(url) && (read('q') || read('query'))
+  if (query) return query
+
+  const { searchUrls = [] } = await api.storage.local.get('searchUrls')
+  for (const searchUrl of searchUrls) {
+    const site = new URL(searchUrl)
+    if (site.origin !== origin || site.pathname !== pathname) continue
+    for (const [name, value] of site.searchParams) {
+      if (value === '%s' && read(name)) return read(name)
     }
-    return {
-      redirectUrl,
-    }
+  }
+}
+
+async function findTarget(query) {
+  const words = query.split(/\s+/).filter(Boolean)
+  const isBang = (word) => word[0] === '!'
+  if (!words.some(isBang)) return
+
+  const targets = await getBangs()
+  const index = words.findIndex((word) => isBang(word) && word in targets)
+  if (index === -1) return
+  const target = targets[words[index]]
+  words.splice(index, 1)
+  return target.replaceAll('{{{s}}}', encodeURIComponent(words.join(' ')))
+}
+
+async function redirect(details) {
+  const { method, tabId, url } = details
+  const query = await getQuery(details)
+  const target = query && (await findTarget(query))
+  if (!target) return
+  if (canBlock) {
+    if (method === 'GET') return { redirectUrl: target }
+    api.tabs.update(tabId, { url: target })
+    return { cancel: true }
+  }
+
+  const openTarget = () => api.tabs.update(tabId, { url: target })
+  const tab = await api.tabs.get(tabId)
+  if (tab.pendingUrl || tab.url !== url) {
+    await openTarget()
   } else {
-    return {
-      cancel: false,
-    }
+    // A fast search engine has already opened its page. Replace it, or Back would
+    // return to it and redirect again. An error page doesn't run scripts.
+    await api.scripting
+      .executeScript({
+        target: { tabId },
+        func: (target) => location.replace(target),
+        args: [target],
+        injectImmediately: true,
+      })
+      .catch(openTarget)
   }
 }
 
-// This is used to downgrade the form-action content security policy in order to allow !bangs to work on DuckDuckGo's search page
-function rewriteCSP(requestDetails) {
-  for (var i = 0; i < requestDetails.responseHeaders.length; ++i) {
-    if (requestDetails.responseHeaders[i].name === 'content-security-policy') {
-      requestDetails.responseHeaders[i].value = requestDetails.responseHeaders[
-        i
-      ].value.replace(/form-action [^;]*;/, 'form-action  * ;')
-    }
+// Searches without a bang continue without waiting for a lookup.
+const onGet = (details) => {
+  if (details.method === 'GET' && /!|%21/.test(details.url)) {
+    return redirect(details)
   }
-  return { responseHeaders: requestDetails.responseHeaders }
+}
+const onPost = (details) => {
+  if (details.method === 'POST') return redirect(details)
 }
 
-// eslint-disable-next-line no-undef
-browser.webRequest.onBeforeRequest.addListener(
-  redirect,
-  {
-    urls: patterns,
-    types: ['main_frame'],
-  },
-  ['blocking', 'requestBody']
-)
+const { webRequest } = api
+const filter = { urls: ['<all_urls>'], types: ['main_frame'] }
+const blocking = canBlock ? ['blocking'] : []
+webRequest.onBeforeRequest.addListener(onPost, filter, [
+  ...blocking,
+  'requestBody',
+])
+if (canBlock) {
+  webRequest.onBeforeRequest.addListener(onGet, filter, blocking)
+} else {
+  // A page can limit where its search form leads, which blocks a rule's redirect.
+  // The search then fails before any headers are sent. Only a redirect by the
+  // browser itself has no IP address.
+  const redirects = new Map()
+  webRequest.onBeforeRedirect.addListener(({ ip, redirectUrl, requestId }) => {
+    if (!ip) redirects.set(requestId, redirectUrl)
+  }, filter)
+  webRequest.onErrorOccurred.addListener(({ requestId, tabId }) => {
+    const url = redirects.get(requestId)
+    if (redirects.delete(requestId)) api.tabs.update(tabId, { url })
+  }, filter)
 
-// eslint-disable-next-line no-undef
-chrome.webRequest.onHeadersReceived.addListener(
-  rewriteCSP,
-  {
-    urls: patterns,
-  },
-  ['blocking', 'responseHeaders']
-)
+  // onBeforeRequest also reports requests that a rule redirects, which would load
+  // the target twice. Those never get as far as sending headers.
+  webRequest.onBeforeSendHeaders.addListener((details) => {
+    redirects.delete(details.requestId)
+    return onGet(details)
+  }, filter)
+}
+
+api.runtime.onInstalled.addListener(updateBangs)
+api.runtime.onStartup.addListener(updateOldBangs)

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>DuckDuckGo !bangs but Faster</title>
+    <link rel="icon" href="icons/icon-48.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --accent: light-dark(#b93a14, #ff8a65);
+        --border: light-dark(#85858f, #7a7a85);
+        --line: light-dark(#d9d9de, #3a3a40);
+        --muted: light-dark(#5f5f68, #a5a5ae);
+        --error: light-dark(#b3261e, #ff9c94);
+      }
+      body {
+        max-width: 38rem;
+        margin: 3rem auto;
+        padding: 0 1.25rem;
+        font: 16px/1.5 system-ui, sans-serif;
+        color: light-dark(#1b1b1f, #ececf0);
+        background: light-dark(#fff, #1b1b1f);
+      }
+      h1 {
+        margin: 0 0 0.25rem;
+        font-size: 1.5rem;
+        line-height: 1.25;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+      }
+      form {
+        margin-top: 2rem;
+      }
+      label {
+        display: block;
+        margin-bottom: 0.375rem;
+        font-weight: 600;
+      }
+      .row {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.375rem;
+      }
+      input,
+      button {
+        box-sizing: border-box;
+        min-height: 2.75rem;
+        padding: 0 0.875rem;
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+      }
+      input {
+        flex: 1;
+        min-width: 0;
+      }
+      button {
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: currentColor;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      code {
+        font-size: 0.9375em;
+      }
+      #error {
+        color: var(--error);
+      }
+      ul {
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.625rem 0;
+        border-top: 1px solid var(--line);
+      }
+      li code {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Where !bangs work</h1>
+    <p>DuckDuckGo, Google, Ecosia and Startpage always work.</p>
+
+    <form novalidate>
+      <label for="search-url">Add your own search engine</label>
+      <div class="row">
+        <input
+          id="search-url"
+          type="url"
+          placeholder="https://search.example.com/search?q=%s"
+          aria-describedby="hint error"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button>Add</button>
+      </div>
+      <p id="hint">
+        Paste the address of a results page and put <code>%s</code> in place of
+        the search text.
+      </p>
+      <p id="error" role="alert"></p>
+    </form>
+
+    <ul aria-label="Your search engines"></ul>
+
+    <script src="options.js"></script>
+  </body>
+</html>
